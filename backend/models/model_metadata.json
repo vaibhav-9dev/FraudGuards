@@ -1,0 +1,74 @@
+{
+  "model_version": "3.0.0-real-ml",
+  "trained_at": "2026-11-30T16:24:12Z",
+  "random_seed": 42,
+  "feature_scope": "pre_auth",
+  "feature_names": [
+    "amount",
+    "log_amount",
+    "oldbalanceOrg",
+    "oldbalanceDest",
+    "orig_amount_to_balance_ratio",
+    "expected_remaining_orig",
+    "would_drain_origin",
+    "is_dest_zero_pre_tx",
+    "is_high_risk_type",
+    "is_transfer",
+    "is_cash_out",
+    "is_payment",
+    "is_debit",
+    "hour_of_day"
+  ],
+  "feature_medians_scaled": [
+    -0.258736,
+    -0.226802,
+    -0.256532,
+    -0.256564,
+    -0.387676,
+    -0.312241,
+    0.847791,
+    0.612372,
+    -0.912871,
+    -0.528271,
+    -0.556349,
+    -0.879883,
+    -0.194257,
+    -0.711339
+  ],
+  "dataset_name": "PaySim Benchmark Sample (data/paysim/paysim_sample.csv)",
+  "dataset_note": "Repository PaySim extract (91 rows, curated fraud-enriched sample with ~57.1% fraud rate). Holdout metrics reflect this small benchmark sample and should not be extrapolated as full-scale production accuracy on natural ~0.13% base-rate streams.",
+  "is_synthetic_fallback": false,
+  "total_rows": 91,
+  "split_strategy": "chronological_step_ordered_3way",
+  "split_counts": {
+    "train": 55,
+    "validation": 19,
+    "test": 17
+  },
+  "split_fraud_counts": {
+    "train": 24,
+    "validation": 14,
+    "test": 14
+  },
+  "step_ranges": {
+    "train": [
+      1,
+      24
+    ],
+    "validation": [
+      28,
+      96
+    ],
+    "test": [
+      110,
+      744
+    ]
+  },
+  "ensemble_config": {
+    "gbdt_weight": 0.7,
+    "iforest_weight": 0.3,
+    "flag_threshold": 0.45,
+    "block_threshold": 0.75,
+    "validation_pr_f1_threshold": 0.85
+  }
+}
